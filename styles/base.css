@@ -1,0 +1,100 @@
+/* ─────────────────────────────────────────
+   LOKA — base.css
+   Shared across all pages and characters.
+   Do not put page-specific or character-
+   specific rules here.
+───────────────────────────────────────── */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Neutrals */
+  --dust:       #b8b4a8;
+  --smoke:      #8c8a84;
+  --ash:        #5a5855;
+  --charcoal:   #2e2c2a;
+  --deep:       #1a1815;
+  --black:      #111010;
+  --fog:        #d4d0c8;
+  --mist:       #e8e4dc;
+  --paper:      #f0ece4;
+
+  /* Accent — override per character theme */
+  --accent:     #8fa89c;
+  --accent-dim: rgba(143, 168, 156, 0.15);
+
+  /* Borders */
+  --border:     rgba(180, 176, 168, 0.1);
+  --border-mid: rgba(180, 176, 168, 0.16);
+  --border-hi:  rgba(180, 176, 168, 0.22);
+
+  /* Semantic */
+  --warn:       #a07848;
+  --warn-dim:   rgba(160, 120, 72, 0.12);
+
+  /* Legacy aliases (login page uses these) */
+  --teal-muted: #4a7068;
+  --moss:       #6b7a5c;
+  --slate:      #5a6472;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  background: var(--black);
+  color: var(--fog);
+  font-family: 'IBM Plex Mono', 'Courier New', monospace;
+  font-weight: 300;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Grain overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.04;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+/* Scanlines */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.03) 2px,
+    rgba(0, 0, 0, 0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* Wordmark — shared component used in nav and login */
+.wordmark {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 400;
+  font-size: 0.85rem;
+  letter-spacing: 0.3em;
+  color: var(--mist);
+  text-transform: uppercase;
+}
+
+.wordmark span {
+  color: var(--ash);
+  font-weight: 300;
+}

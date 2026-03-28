@@ -1,0 +1,19 @@
+/* ─────────────────────────────────────────
+   LOKA — theme-default.css
+   Farah / default player theme.
+   All values inherit from base.css.
+   Only override what changes per character.
+   
+   To create a new character theme:
+   - Copy this file, rename it (e.g. theme-nev.css)
+   - Swap the :root variables below
+   - Link it in the character's HTML instead
+───────────────────────────────────────── */
+
+:root {
+  --accent:     #8fa89c;
+  --accent-dim: rgba(143, 168, 156, 0.15);
+}
+
+/* Farah has no additional theme overrides — 
+   she is the default. */

@@ -7,551 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --dust:     #b8b4a8;
-    --smoke:    #8c8a84;
-    --ash:      #5a5855;
-    --charcoal: #2e2c2a;
-    --deep:     #1a1815;
-    --black:    #111010;
-    --fog:      #d4d0c8;
-    --mist:     #e8e4dc;
-    --accent:   #8fa89c;
-    --accent-dim: rgba(143,168,156,0.15);
-    --border:   rgba(180,176,168,0.1);
-    --border-mid: rgba(180,176,168,0.16);
-    --warn:     #a07848;
-  }
-
-  html, body { height: 100%; width: 100%; }
-
-  body {
-    background: var(--black);
-    color: var(--fog);
-    font-family: 'IBM Plex Mono', monospace;
-    font-weight: 300;
-    font-size: 13px;
-    line-height: 1.6;
-    overflow-x: hidden;
-  }
-
-  /* Grain */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    opacity: 0.035;
-    pointer-events: none;
-    z-index: 1000;
-  }
-
-  /* Scanlines */
-  body::after {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
-    pointer-events: none;
-    z-index: 999;
-  }
-
-  /* ─── TOP NAV ─── */
-  .topnav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 2rem;
-    height: 44px;
-    border-bottom: 1px solid var(--border);
-    background: rgba(17,16,16,0.95);
-    position: sticky;
-    top: 0;
-    z-index: 50;
-  }
-
-  .nav-left {
-    display: flex;
-    align-items: center;
-    gap: 2rem;
-  }
-
-  .wordmark {
-    font-weight: 400;
-    font-size: 0.85rem;
-    letter-spacing: 0.3em;
-    color: var(--mist);
-    text-transform: uppercase;
-  }
-
-  .wordmark span { color: var(--ash); font-weight: 300; }
-
-  .nav-links {
-    display: flex;
-    gap: 1.5rem;
-    list-style: none;
-  }
-
-  .nav-links a {
-    font-size: 0.6rem;
-    letter-spacing: 0.18em;
-    color: var(--ash);
-    text-decoration: none;
-    text-transform: uppercase;
-    transition: color 0.2s;
-  }
-
-  .nav-links a:hover, .nav-links a.active { color: var(--dust); }
-  .nav-links a.active { border-bottom: 1px solid var(--accent); padding-bottom: 1px; }
-
-  .nav-right {
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-  }
-
-  .nav-status {
-    font-size: 0.58rem;
-    letter-spacing: 0.12em;
-    color: var(--ash);
-    text-transform: uppercase;
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-  }
-
-  .dot {
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--accent);
-    opacity: 0.7;
-  }
-
-  .dot.dim { background: var(--ash); }
-
-  .nav-user {
-    font-size: 0.65rem;
-    letter-spacing: 0.1em;
-    color: var(--dust);
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-  }
-
-  .avatar {
-    width: 24px;
-    height: 24px;
-    border-radius: 2px;
-    background: var(--charcoal);
-    border: 1px solid var(--border-mid);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.55rem;
-    letter-spacing: 0.05em;
-    color: var(--smoke);
-  }
-
-  /* ─── LAYOUT ─── */
-  .layout {
-    display: grid;
-    grid-template-columns: 200px 1fr 260px;
-    grid-template-rows: auto;
-    min-height: calc(100vh - 44px);
-  }
-
-  /* ─── LEFT SIDEBAR ─── */
-  .sidebar-left {
-    border-right: 1px solid var(--border);
-    padding: 1.5rem 0;
-    background: rgba(17,16,16,0.6);
-  }
-
-  .sidebar-section {
-    padding: 0 1.25rem;
-    margin-bottom: 1.75rem;
-  }
-
-  .sidebar-label {
-    font-size: 0.55rem;
-    letter-spacing: 0.22em;
-    color: var(--ash);
-    text-transform: uppercase;
-    margin-bottom: 0.75rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .sidebar-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0.45rem 0;
-    font-size: 0.65rem;
-    letter-spacing: 0.08em;
-    color: var(--smoke);
-    text-decoration: none;
-    cursor: pointer;
-    transition: color 0.2s;
-    border: none;
-    background: none;
-    width: 100%;
-    text-align: left;
-  }
-
-  .sidebar-item:hover { color: var(--dust); }
-  .sidebar-item.active { color: var(--fog); }
-
-  .sidebar-badge {
-    font-size: 0.55rem;
-    background: var(--accent-dim);
-    color: var(--accent);
-    border: 1px solid rgba(143,168,156,0.25);
-    padding: 1px 5px;
-    border-radius: 2px;
-    letter-spacing: 0.05em;
-  }
-
-  .char-panel {
-    margin: 0 1rem;
-    padding: 1rem;
-    background: var(--charcoal);
-    border: 1px solid var(--border-mid);
-    border-radius: 2px;
-  }
-
-  .char-avatar {
-    width: 100%;
-    height: 60px;
-    background: var(--deep);
-    border: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.55rem;
-    letter-spacing: 0.12em;
-    color: var(--ash);
-    text-transform: uppercase;
-    margin-bottom: 0.75rem;
-  }
-
-  .char-name {
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    color: var(--fog);
-    margin-bottom: 0.2rem;
-  }
-
-  .char-meta {
-    font-size: 0.58rem;
-    letter-spacing: 0.1em;
-    color: var(--ash);
-    text-transform: uppercase;
-    line-height: 1.8;
-  }
-
-  .char-meta span { color: var(--smoke); }
-
-  /* ─── MAIN CONTENT ─── */
-  .main {
-    padding: 1.75rem 2rem;
-    border-right: 1px solid var(--border);
-    overflow-y: auto;
-  }
-
-  .section-header {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    margin-bottom: 1.25rem;
-    padding-bottom: 0.75rem;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .section-title {
-    font-size: 0.6rem;
-    letter-spacing: 0.22em;
-    color: var(--ash);
-    text-transform: uppercase;
-  }
-
-  .section-meta {
-    font-size: 0.55rem;
-    letter-spacing: 0.1em;
-    color: var(--ash);
-    text-transform: uppercase;
-    font-style: italic;
-  }
-
-  /* Pinned / ORA Posts */
-  .post-pinned {
-    border: 1px solid var(--border-mid);
-    border-left: 2px solid var(--accent);
-    background: rgba(143,168,156,0.04);
-    padding: 0.9rem 1rem;
-    margin-bottom: 0.75rem;
-    cursor: pointer;
-    transition: background 0.2s;
-  }
-
-  .post-pinned:hover { background: rgba(143,168,156,0.07); }
-
-  .post-normal {
-    border-bottom: 1px solid var(--border);
-    padding: 0.85rem 0;
-    cursor: pointer;
-    transition: opacity 0.2s;
-  }
-
-  .post-normal:hover { opacity: 0.8; }
-
-  .post-tag {
-    display: inline-block;
-    font-size: 0.52rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    padding: 1px 6px;
-    border-radius: 1px;
-    margin-bottom: 0.4rem;
-  }
-
-  .tag-ora { background: rgba(143,168,156,0.12); color: var(--accent); border: 1px solid rgba(143,168,156,0.2); }
-  .tag-incident { background: rgba(160,120,72,0.12); color: var(--warn); border: 1px solid rgba(160,120,72,0.2); }
-  .tag-community { background: rgba(90,88,85,0.2); color: var(--smoke); border: 1px solid var(--border-mid); }
-  .tag-event { background: rgba(90,100,114,0.15); color: #7a8fa0; border: 1px solid rgba(90,100,114,0.2); }
-
-  .post-title {
-    font-size: 0.78rem;
-    letter-spacing: 0.04em;
-    color: var(--fog);
-    margin-bottom: 0.3rem;
-    font-weight: 300;
-    line-height: 1.4;
-  }
-
-  .post-excerpt {
-    font-size: 0.62rem;
-    letter-spacing: 0.04em;
-    color: var(--smoke);
-    line-height: 1.7;
-    margin-bottom: 0.4rem;
-  }
-
-  .post-footer-row {
-    display: flex;
-    gap: 1.25rem;
-    align-items: center;
-  }
-
-  .post-byline {
-    font-size: 0.55rem;
-    letter-spacing: 0.1em;
-    color: var(--ash);
-    text-transform: uppercase;
-  }
-
-  .post-byline em { color: var(--smoke); font-style: normal; }
-
-  .post-replies {
-    font-size: 0.55rem;
-    letter-spacing: 0.08em;
-    color: var(--ash);
-  }
-
-  .unread-dot {
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: var(--accent);
-    opacity: 0.6;
-    display: inline-block;
-    margin-right: 0.3rem;
-  }
-
-  /* divider between pinned and normal posts */
-  .posts-divider {
-    margin: 1.25rem 0 1rem;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
-
-  .posts-divider span {
-    font-size: 0.55rem;
-    letter-spacing: 0.18em;
-    color: var(--ash);
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-
-  .posts-divider::before, .posts-divider::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--border);
-  }
-
-  /* ─── RIGHT SIDEBAR ─── */
-  .sidebar-right {
-    padding: 1.5rem 1.25rem;
-    background: rgba(17,16,16,0.4);
-  }
-
-  /* Inbox */
-  .inbox-item {
-    padding: 0.8rem 0;
-    border-bottom: 1px solid var(--border);
-    cursor: pointer;
-    transition: opacity 0.2s;
-  }
-
-  .inbox-item:hover { opacity: 0.75; }
-  .inbox-item:last-child { border-bottom: none; }
-
-  .inbox-from {
-    font-size: 0.62rem;
-    letter-spacing: 0.08em;
-    color: var(--dust);
-    margin-bottom: 0.2rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .inbox-from .unread { color: var(--accent); font-size: 0.55rem; letter-spacing: 0.1em; }
-
-  .inbox-subject {
-    font-size: 0.65rem;
-    letter-spacing: 0.04em;
-    color: var(--fog);
-    margin-bottom: 0.2rem;
-    line-height: 1.4;
-  }
-
-  .inbox-preview {
-    font-size: 0.58rem;
-    letter-spacing: 0.03em;
-    color: var(--ash);
-    font-style: italic;
-    line-height: 1.6;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .inbox-time {
-    font-size: 0.52rem;
-    letter-spacing: 0.08em;
-    color: var(--ash);
-    margin-top: 0.25rem;
-  }
-
-  /* Notifications */
-  .notif-item {
-    padding: 0.65rem 0;
-    border-bottom: 1px solid var(--border);
-    font-size: 0.6rem;
-    letter-spacing: 0.05em;
-    color: var(--smoke);
-    line-height: 1.6;
-  }
-
-  .notif-item:last-child { border-bottom: none; }
-  .notif-item em { color: var(--ash); font-style: normal; font-size: 0.55rem; display: block; margin-top: 0.15rem; }
-
-  /* Online / friends */
-  .friend-item {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 0.45rem 0;
-    font-size: 0.62rem;
-    letter-spacing: 0.06em;
-    color: var(--smoke);
-  }
-
-  .friend-status {
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-
-  .online { background: var(--accent); opacity: 0.8; }
-  .away   { background: var(--warn); opacity: 0.7; }
-  .offline-f { background: var(--ash); opacity: 0.5; }
-
-  .friend-zone {
-    margin-left: auto;
-    font-size: 0.52rem;
-    color: var(--ash);
-    letter-spacing: 0.06em;
-    font-style: italic;
-  }
-
-  /* Server status bar */
-  .server-bar {
-    background: rgba(26,24,21,0.9);
-    border-top: 1px solid var(--border);
-    padding: 0.4rem 2rem;
-    display: flex;
-    align-items: center;
-    gap: 2rem;
-    position: sticky;
-    bottom: 0;
-    z-index: 50;
-  }
-
-  .server-item {
-    font-size: 0.55rem;
-    letter-spacing: 0.12em;
-    color: var(--ash);
-    text-transform: uppercase;
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-  }
-
-  .warn-text { color: var(--warn); }
-
-  /* Welcome banner */
-  .welcome-banner {
-    background: rgba(143,168,156,0.05);
-    border: 1px solid rgba(143,168,156,0.15);
-    border-left: 2px solid var(--accent);
-    padding: 0.75rem 1rem;
-    margin-bottom: 1.5rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .welcome-banner p {
-    font-size: 0.62rem;
-    letter-spacing: 0.06em;
-    color: var(--smoke);
-  }
-
-  .welcome-banner p strong { color: var(--accent); font-weight: 400; }
-
-  .banner-dismiss {
-    font-size: 0.55rem;
-    letter-spacing: 0.1em;
-    color: var(--ash);
-    text-transform: uppercase;
-    cursor: pointer;
-    background: none;
-    border: none;
-    color: var(--ash);
-    transition: color 0.2s;
-  }
-
-  .banner-dismiss:hover { color: var(--dust); }
-</style>
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/dashboard.css">
+<link rel="stylesheet" href="styles/theme-default.css">
 </head>
 <body>
 
@@ -584,7 +42,6 @@
   <!-- LEFT SIDEBAR -->
   <aside class="sidebar-left">
 
-    <!-- Character panel -->
     <div class="sidebar-section">
       <div class="sidebar-label">My Character</div>
       <div class="char-panel">
@@ -599,7 +56,6 @@
       </div>
     </div>
 
-    <!-- Navigation -->
     <div class="sidebar-section">
       <div class="sidebar-label">Navigate</div>
       <a class="sidebar-item active" href="#">Home</a>
@@ -609,7 +65,6 @@
       <a class="sidebar-item" href="#">My Profile</a>
     </div>
 
-    <!-- Quick links -->
     <div class="sidebar-section">
       <div class="sidebar-label">ORA Links</div>
       <a class="sidebar-item" href="#">Support</a>
@@ -623,13 +78,11 @@
   <!-- MAIN CONTENT -->
   <main class="main">
 
-    <!-- Welcome banner (new account) -->
     <div class="welcome-banner" id="welcomeBanner">
       <p>Welcome to LOKA, <strong>farah_investigates</strong>. Your account was created on <strong>Nov 14, 2004</strong>. Complete your character setup to begin.</p>
       <button class="banner-dismiss" onclick="document.getElementById('welcomeBanner').style.display='none'">Dismiss</button>
     </div>
 
-    <!-- PINNED / ORA SECTION -->
     <div class="section-header">
       <span class="section-title">Announcements</span>
       <span class="section-meta">Pinned by ORA Interactive</span>
@@ -668,10 +121,8 @@
       </div>
     </div>
 
-    <!-- DIVIDER -->
     <div class="posts-divider"><span>Community Posts</span></div>
 
-    <!-- PLAYER THREADS -->
     <div class="post-normal">
       <div class="post-tag tag-community">Discussion</div>
       <div class="post-title"><span class="unread-dot"></span>anyone else notice the Veth Corridor has been closed for two weeks?</div>
@@ -722,7 +173,7 @@
       <div class="post-excerpt">she helped me with the Keth dungeon like three weeks ago and now her account just shows as suspended. not trying to pry, genuinely just worried. she was on every day.</div>
       <div class="post-footer-row">
         <div class="post-byline">by <em>liminal_hrs</em></div>
-        <div class="post-replies">34 replies — <span style="color:var(--warn)">locked</span></div>
+        <div class="post-replies">34 replies — <span class="warn-text">locked</span></div>
         <div class="post-byline">Nov 03, 2004</div>
       </div>
     </div>
@@ -732,7 +183,6 @@
   <!-- RIGHT SIDEBAR -->
   <aside class="sidebar-right">
 
-    <!-- Inbox -->
     <div class="section-header">
       <span class="section-title">Inbox</span>
       <span class="section-meta">4 messages</span>
@@ -759,32 +209,30 @@
       <div class="inbox-time">Nov 14, 2004 — 09:05</div>
     </div>
 
-    <div class="inbox-item">
-      <div class="inbox-from" style="color: var(--fog);">unknown sender <span class="unread" style="color:var(--warn)">!</span></div>
+    <div class="inbox-item inbox-unknown">
+      <div class="inbox-from">unknown sender <span class="unread warn-text">!</span></div>
       <div class="inbox-subject">you're looking in the right place</div>
       <div class="inbox-preview">username: nev_void / password: ████████ — she logged in every...</div>
       <div class="inbox-time">Nov 14, 2004 — 11:47</div>
     </div>
 
-    <!-- Notifications -->
     <div class="section-header" style="margin-top: 1.5rem;">
       <span class="section-title">Notifications</span>
     </div>
 
     <div class="notif-item">
-      System: Your account has been flagged as <span style="color:var(--smoke)">new player</span>. Tutorial zone available.
+      System: Your account has been flagged as <span class="notif-highlight">new player</span>. Tutorial zone available.
       <em>Nov 14 — 09:02</em>
     </div>
     <div class="notif-item">
-      ORA: Scheduled maintenance window begins <span style="color:var(--warn)">03:00 UTC</span>. Please save progress.
+      ORA: Scheduled maintenance window begins <span class="warn-text">03:00 UTC</span>. Please save progress.
       <em>Nov 14 — 08:00</em>
     </div>
     <div class="notif-item">
-      Forum: Thread you follow has new replies — <span style="color:var(--smoke)">nev_void account</span>
+      Forum: Thread you follow has new replies — <span class="notif-highlight">nev_void account</span>
       <em>Nov 13 — 22:14</em>
     </div>
 
-    <!-- Who's Online -->
     <div class="section-header" style="margin-top: 1.5rem;">
       <span class="section-title">Online Now</span>
       <span class="section-meta">3,241 players</span>
@@ -813,7 +261,7 @@
     <div class="friend-item">
       <div class="friend-status offline-f"></div>
       nev_void
-      <span class="friend-zone" style="color:var(--warn)">suspended</span>
+      <span class="friend-zone warn-text">suspended</span>
     </div>
 
   </aside>

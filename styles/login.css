@@ -1,78 +1,27 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-:root {
-  --dust: #b8b4a8;
-  --smoke: #8c8a84;
-  --ash: #4a4845;
-  --charcoal: #2a2825;
-  --black: #151412;
-  --fog: #d4d0c8;
-  --mist: #e8e4dc;
-  --paper: #f0ece4;
-  --moss: #6b7a5c;
-  --slate: #5a6472;
-  --teal-muted: #4a7068;
-  --accent: #8fa89c;
-}
-
-html,
-body {
-  height: 100%;
-  width: 100%;
-}
+/* ─────────────────────────────────────────
+   LOKA — login.css
+   Styles specific to loka-login.html.
+   Requires base.css loaded before this.
+───────────────────────────────────────── */
 
 body {
-  background-color: #1a1815;
-  color: var(--fog);
-  font-family: "IBM Plex Mono", "Courier New", monospace;
-  font-weight: 300;
+  background-color: var(--deep);
   overflow: hidden;
   position: relative;
 }
 
-/* Grain overlay */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
-  opacity: 0.045;
-  pointer-events: none;
-  z-index: 100;
-}
-
-/* Vignette */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background: radial-gradient(
-    ellipse at center,
-    transparent 40%,
-    rgba(10, 9, 8, 0.72) 100%
-  );
-  pointer-events: none;
-  z-index: 99;
-}
-
-/* Background image area — swap for actual lomo-processed city/metro photo */
+/* Background atmosphere layer */
 .bg {
   position: fixed;
   inset: 0;
   background:
     linear-gradient(160deg, rgba(42, 48, 38, 0.4) 0%, transparent 50%),
-    linear-gradient(to bottom, rgba(10, 9, 8, 0.3) 0%, rgba(10, 9, 8, 0.6) 100%);
-  background-color: #1a1815;
+    linear-gradient(to bottom, rgba(10,9,8,0.3) 0%, rgba(10,9,8,0.6) 100%);
+  background-color: var(--deep);
   z-index: 0;
 }
 
-/* Subtle horizontal scan lines — evoke monitor/CRT softness */
+/* Vignette — login only, stronger than dashboard */
 .scanlines {
   position: fixed;
   inset: 0;
@@ -80,13 +29,20 @@ body::after {
     0deg,
     transparent,
     transparent 2px,
-    rgba(0, 0, 0, 0.04) 2px,
-    rgba(0, 0, 0, 0.04) 4px
+    rgba(0,0,0,0.04) 2px,
+    rgba(0,0,0,0.04) 4px
   );
   pointer-events: none;
   z-index: 98;
 }
 
+/* Override body::after for login — use vignette instead of scanlines */
+body::after {
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(10, 9, 8, 0.72) 100%);
+  z-index: 99;
+}
+
+/* Two-column layout */
 .layout {
   position: relative;
   z-index: 10;
@@ -95,27 +51,13 @@ body::after {
   grid-template-columns: 1fr 1fr;
 }
 
-/* Left panel — typographic / atmospheric */
+/* ─── LEFT PANEL ─── */
 .left {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   padding: 3rem 3.5rem;
-  border-right: 1px solid rgba(180, 176, 168, 0.08);
-}
-
-.wordmark {
-  font-family: "IBM Plex Mono", monospace;
-  font-weight: 400;
-  font-size: 1rem;
-  letter-spacing: 0.35em;
-  color: var(--dust);
-  text-transform: uppercase;
-}
-
-.wordmark span {
-  color: var(--smoke);
-  font-weight: 300;
+  border-right: 1px solid var(--border);
 }
 
 .left-body {
@@ -127,7 +69,6 @@ body::after {
 }
 
 .title-block h1 {
-  font-family: "IBM Plex Mono", monospace;
   font-weight: 300;
   font-size: clamp(3.5rem, 6vw, 5.5rem);
   letter-spacing: -0.02em;
@@ -149,7 +90,7 @@ body::after {
   text-transform: uppercase;
   line-height: 1.8;
   max-width: 28ch;
-  border-left: 1px solid rgba(180, 176, 168, 0.2);
+  border-left: 1px solid var(--border-hi);
   padding-left: 1rem;
 }
 
@@ -196,7 +137,7 @@ body::after {
   letter-spacing: 0.05em;
 }
 
-/* Right panel — login form */
+/* ─── RIGHT PANEL ─── */
 .right {
   display: flex;
   flex-direction: column;
@@ -218,7 +159,6 @@ body::after {
 }
 
 .form-header h2 {
-  font-family: "IBM Plex Mono", monospace;
   font-weight: 300;
   font-size: 1.6rem;
   color: var(--fog);
@@ -241,11 +181,11 @@ body::after {
 
 .form-group input {
   width: 100%;
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(255,255,255,0.03);
   border: none;
-  border-bottom: 1px solid rgba(180, 176, 168, 0.18);
+  border-bottom: 1px solid var(--border-mid);
   color: var(--fog);
-  font-family: "IBM Plex Mono", monospace;
+  font-family: 'IBM Plex Mono', monospace;
   font-weight: 300;
   font-size: 0.9rem;
   padding: 0.75rem 0;
@@ -282,9 +222,7 @@ body::after {
   transition: color 0.2s;
 }
 
-.form-meta a:hover {
-  color: var(--dust);
-}
+.form-meta a:hover { color: var(--dust); }
 
 .remember {
   display: flex;
@@ -308,34 +246,28 @@ body::after {
   width: 100%;
   padding: 1rem;
   background: transparent;
-  border: 1px solid rgba(180, 176, 168, 0.22);
+  border: 1px solid var(--border-hi);
   color: var(--fog);
-  font-family: "IBM Plex Mono", monospace;
+  font-family: 'IBM Plex Mono', monospace;
   font-weight: 400;
   font-size: 0.7rem;
   letter-spacing: 0.28em;
   text-transform: uppercase;
   cursor: pointer;
-  transition:
-    background 0.3s ease,
-    border-color 0.3s ease;
-  position: relative;
-  overflow: hidden;
+  transition: background 0.3s ease, border-color 0.3s ease;
 }
 
 .btn-login:hover {
   background: rgba(143, 168, 156, 0.08);
-  border-color: rgba(143, 168, 156, 0.4);
+  border-color: var(--accent);
 }
 
-.btn-login:active {
-  transform: scale(0.99);
-}
+.btn-login:active { transform: scale(0.99); }
 
 .form-footer {
   margin-top: 2.5rem;
   padding-top: 1.5rem;
-  border-top: 1px solid rgba(180, 176, 168, 0.08);
+  border-top: 1px solid var(--border);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -354,15 +286,13 @@ body::after {
   transition: color 0.2s;
 }
 
-.form-footer a:hover {
-  color: var(--fog);
-}
+.form-footer a:hover { color: var(--fog); }
 
 .system-notice {
   margin-top: 3rem;
   padding: 1rem 1.25rem;
-  border-left: 1px solid rgba(143, 168, 156, 0.3);
-  background: rgba(143, 168, 156, 0.04);
+  border-left: 1px solid rgba(143,168,156,0.3);
+  background: rgba(143,168,156,0.04);
 }
 
 .system-notice p {
@@ -378,7 +308,20 @@ body::after {
   font-weight: 400;
 }
 
-/* Floating corner coords — subtle UI detail */
+/* Error message */
+.form-error {
+  margin-top: 1rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--warn);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.form-error.visible { opacity: 1; }
+
+/* Coords watermark */
 .coords {
   position: fixed;
   bottom: 1.5rem;
@@ -391,7 +334,7 @@ body::after {
   opacity: 0.5;
 }
 
-/* Animated cursor blink on tagline */
+/* Cursor blink */
 .cursor-blink {
   display: inline-block;
   width: 1px;
@@ -403,23 +346,12 @@ body::after {
 }
 
 @keyframes blink {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0;
-  }
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
 }
 
 @media (max-width: 768px) {
-  .layout {
-    grid-template-columns: 1fr;
-  }
-  .left {
-    display: none;
-  }
-  .right {
-    padding: 2rem;
-  }
+  .layout { grid-template-columns: 1fr; }
+  .left   { display: none; }
+  .right  { padding: 2rem; }
 }
