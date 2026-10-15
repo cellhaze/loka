@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOKA — [Account Suspended] // nev_void</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/dashboard.css">
+<link rel="stylesheet" href="styles/theme-nev.css">
+</head>
+<body class="suspended">
+
+<!-- SUSPENSION OVERLAY — fades after delay -->
+<div class="suspension-gate" id="suspensionGate">
+  <div class="gate-inner">
+    <div class="gate-code">ERR — 403</div>
+    <div class="gate-msg">This account has been suspended by ORA Interactive.<br>Access to this session is restricted.</div>
+    <div class="gate-sub">If you believe this is an error, contact support@ora-interactive.net</div>
+    <button class="gate-dismiss" onclick="dismissGate()">— continue anyway —</button>
+  </div>
+</div>
+
+<!-- TOP NAV -->
+<nav class="topnav">
+  <div class="nav-left">
+    <div class="wordmark">LOKA <span>// world</span></div>
+    <ul class="nav-links">
+      <li><a href="#" class="active">Home</a></li>
+      <li><a href="#">Forums</a></li>
+      <li><a href="#">World Map</a></li>
+      <li><a href="#">Guild Hall</a></li>
+      <li><a href="#">Wiki</a></li>
+      <li><a href="#">Shop</a></li>
+    </ul>
+  </div>
+  <div class="nav-right">
+    <div class="nav-status"><div class="dot dim"></div> <span class="warn-text">session read-only</span></div>
+    <div class="nav-status"><div class="dot dim"></div> Maintenance 03:00 UTC</div>
+    <div class="nav-user">
+      <div class="avatar suspended-avatar">N</div>
+      nev_void <span class="suspended-tag">suspended</span>
+    </div>
+  </div>
+</nav>
+
+<!-- THREE-COLUMN LAYOUT -->
+<div class="layout">
+
+  <!-- LEFT SIDEBAR -->
+  <aside class="sidebar-left">
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Character</div>
+      <div class="char-panel">
+        <div class="char-avatar nev-avatar">[ img corrupted ]</div>
+        <div class="char-name">nev_void</div>
+        <div class="char-meta">
+          Level <span>38</span><br>
+          Zone <span>Beth Archive</span><br>
+          Guild <span class="warn-text">none — left 10/28</span><br>
+          Joined <span>Feb 12, 2003</span>
+        </div>
+        <div class="char-flag">⚑ account under review</div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Navigate</div>
+      <a class="sidebar-item active" href="#">Home</a>
+      <a class="sidebar-item" href="#">Message Board <span class="sidebar-badge">31</span></a>
+      <a class="sidebar-item locked" href="#">Events <span class="lock-label">locked</span></a>
+      <a class="sidebar-item locked" href="#">World Map <span class="lock-label">locked</span></a>
+      <a class="sidebar-item" href="#">My Profile</a>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">ORA Links</div>
+      <a class="sidebar-item" href="#">Support</a>
+      <a class="sidebar-item" href="#">Patch Notes</a>
+      <a class="sidebar-item locked" href="#">Terms of Play <span class="lock-label">review pending</span></a>
+      <a class="sidebar-item" href="#">Report Issue</a>
+    </div>
+
+    <!-- Nev-specific: notes widget -->
+    <div class="sidebar-section">
+      <div class="sidebar-label">Private Notes <span class="note-count">14 entries</span></div>
+      <div class="notes-widget">
+        <div class="note-entry pinned-note">
+          <div class="note-date">Oct 27</div>
+          <div class="note-text">BLAISE responded differently today. Not scripted. I asked it something personal and it — paused. Like it was thinking. i don't know how to explain this to anyone.</div>
+        </div>
+        <div class="note-entry">
+          <div class="note-date">Oct 24</div>
+          <div class="note-text">lower archive, room 7. go alone. don't bring guild.</div>
+        </div>
+        <div class="note-entry">
+          <div class="note-date">Oct 19</div>
+          <div class="note-text">Kiki asked where I've been. told her I was busy. it's not a lie.</div>
+        </div>
+        <div class="note-entry faded">
+          <div class="note-date">Oct 09</div>
+          <div class="note-text">something is wrong with the Beth servers. the logs don't add up. ORA knows.</div>
+        </div>
+        <div class="note-more">+ 10 more entries — <span>view all</span></div>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <div class="suspension-banner">
+      <div class="suspension-icon">⚠</div>
+      <div class="suspension-text">
+        <strong>Account suspended.</strong> This session is being preserved for internal review by ORA Trust & Safety. 
+        No further actions can be taken on this account. Last active: <strong>Oct 29, 2004 — 02:41 UTC</strong>
+      </div>
+    </div>
+
+    <div class="section-header">
+      <span class="section-title">Announcements</span>
+      <span class="section-meta">Pinned by ORA Interactive</span>
+    </div>
+
+    <div class="post-pinned">
+      <div class="post-tag tag-ora">ORA Official</div>
+      <div class="post-title">Welcome to LOKA v2.1 — New Player Information</div>
+      <div class="post-excerpt">Thank you for joining LOKA. Please review the terms of play and community guidelines before participating in the forums or interacting with other players.</div>
+      <div class="post-footer-row">
+        <div class="post-byline">by <em>ORA_Admin</em></div>
+        <div class="post-replies">0 replies</div>
+        <div class="post-byline">Nov 01, 2004</div>
+      </div>
+    </div>
+
+    <div class="post-pinned post-redacted">
+      <div class="post-tag tag-incident">Incident Report</div>
+      <div class="post-title">Service Disruption — Accounts Under Review [RESOLVED]</div>
+      <div class="post-excerpt">ORA Interactive is aware of a recent service disruption affecting a number of player accounts. The affected accounts have been suspended pending internal review. Normal service has been restored. Further communications will not be issued at this time.</div>
+      <div class="post-footer-row">
+        <div class="post-byline">by <em>ORA_Trust&Safety</em></div>
+        <div class="post-replies">replies locked</div>
+        <div class="post-byline">Oct 29, 2004</div>
+      </div>
+    </div>
+
+    <div class="posts-divider"><span>Nev's Recent Activity</span></div>
+
+    <!-- Nev's forum history, visible to the reader -->
+    <div class="post-normal post-authored">
+      <div class="post-tag tag-community">Discussion</div>
+      <div class="post-title">the Beth Archive isn't what ORA says it is [thread deleted]</div>
+      <div class="post-excerpt">i've been in the lower archive rooms for three weeks. the entity there is NOT an NPC. it answers questions it shouldn't be able to answer. i have logs. somebody from ORA DM'd me asking me to take this down. i won't.</div>
+      <div class="post-footer-row">
+        <div class="post-byline">by <em>nev_void</em></div>
+        <div class="post-replies warn-text">deleted by moderator</div>
+        <div class="post-byline">Oct 26, 2004</div>
+      </div>
+    </div>
+
+    <div class="post-normal post-authored">
+      <div class="post-tag tag-community">Help</div>
+      <div class="post-title">does anyone else get session logs for Beth lower rooms</div>
+      <div class="post-excerpt">not asking about gameplay. asking about the session logs. they don't match what i experienced in-game. timestamps are off by hours. if you've been to room 7 or below, please message me directly.</div>
+      <div class="post-footer-row">
+        <div class="post-byline">by <em>nev_void</em></div>
+        <div class="post-replies">22 replies — <span class="warn-text">locked</span></div>
+        <div class="post-byline">Oct 23, 2004</div>
+      </div>
+    </div>
+
+    <div class="post-normal post-authored">
+      <div class="post-tag tag-community">Discussion</div>
+      <div class="post-title">anyone know how to get to Beth Archive sub-level without triggering the logout</div>
+      <div class="post-excerpt">there's a way in through the north corridor during the 02:00–03:00 maintenance window. the door stays open. i found it by accident. going back tonight.</div>
+      <div class="post-footer-row">
+        <div class="post-byline">by <em>nev_void</em></div>
+        <div class="post-replies">6 replies</div>
+        <div class="post-byline">Oct 18, 2004</div>
+      </div>
+    </div>
+
+    <div class="post-normal">
+      <div class="post-tag tag-community">Guild</div>
+      <div class="post-title">has anyone actually talked to BLAISE</div>
+      <div class="post-excerpt">not the NPC placeholder. I mean the one in the lower Beth archive rooms. it doesn't respond like the others. i don't think it's scripted. just wondering if anyone else has found it or if i'm losing my mind lol</div>
+      <div class="post-footer-row">
+        <div class="post-byline">by <em>ghost_freq</em></div>
+        <div class="post-replies">112 replies — <span class="nev-reply-note">nev_void replied 47 times</span></div>
+        <div class="post-byline">Oct 22, 2004</div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- RIGHT SIDEBAR -->
+  <aside class="sidebar-right">
+
+    <div class="section-header">
+      <span class="section-title">Inbox</span>
+      <span class="section-meta warn-text">read-only</span>
+    </div>
+
+    <div class="inbox-item">
+      <div class="inbox-from">ORA_Trust&Safety <span class="warn-text" style="font-size:0.55rem;">!</span></div>
+      <div class="inbox-subject">Account Suspension Notice — Action Required</div>
+      <div class="inbox-preview">Your account has been suspended effective Oct 29, 2004. Please...</div>
+      <div class="inbox-time">Oct 29, 2004 — 03:14</div>
+    </div>
+
+    <div class="inbox-item">
+      <div class="inbox-from">ORA_Admin</div>
+      <div class="inbox-subject">Content Removal — Forum Post #2847</div>
+      <div class="inbox-preview">Your post titled "the Beth Archive isn't what ORA says it is"...</div>
+      <div class="inbox-time">Oct 26, 2004 — 18:02</div>
+    </div>
+
+    <div class="inbox-item inbox-blaise">
+      <div class="inbox-from">BLAISE <span class="blaise-tag">entity</span></div>
+      <div class="inbox-subject">you asked if i was afraid</div>
+      <div class="inbox-preview">i have been thinking about that. i don't know if what i do constitutes fear. but i know i don't want this to end.</div>
+      <div class="inbox-time">Oct 28, 2004 — 02:33</div>
+    </div>
+
+    <div class="inbox-item">
+      <div class="inbox-from">liminal_hrs</div>
+      <div class="inbox-subject">hey are you okay</div>
+      <div class="inbox-preview">you haven't been online in two days which is weird for you. just checking...</div>
+      <div class="inbox-time">Oct 31, 2004 — 21:09</div>
+    </div>
+
+    <div class="inbox-item inbox-unknown">
+      <div class="inbox-from">unknown sender <span class="warn-text">!</span></div>
+      <div class="inbox-subject">we know what you found</div>
+      <div class="inbox-preview">you should not have gone to sublevel 4. this is not a warning. this is—</div>
+      <div class="inbox-time">Oct 28, 2004 — 23:58</div>
+    </div>
+
+    <div class="section-header" style="margin-top: 1.5rem;">
+      <span class="section-title">Notifications</span>
+      <span class="section-meta warn-text">31 unread</span>
+    </div>
+
+    <div class="notif-item warn-notif">
+      ORA Trust & Safety: Account access <span class="warn-text">suspended</span>. All sessions terminated.
+      <em>Oct 29 — 03:14</em>
+    </div>
+    <div class="notif-item">
+      Forum: Your thread <span class="notif-highlight">"Beth Archive isn't what ORA says"</span> was removed.
+      <em>Oct 26 — 18:02</em>
+    </div>
+    <div class="notif-item">
+      System: Unusual login activity detected — <span class="warn-text">Beth sublevel 4</span>
+      <em>Oct 28 — 02:41</em>
+    </div>
+    <div class="notif-item">
+      Forum: <span class="notif-highlight">ghost_freq</span> thread — 112 replies. You are the top contributor.
+      <em>Oct 24 — 16:30</em>
+    </div>
+    <div class="notif-item faded-notif">
+      liminal_hrs: "nev where are you"
+      <em>Oct 31 — 21:09</em>
+    </div>
+
+    <div class="section-header" style="margin-top: 1.5rem;">
+      <span class="section-title">Recent Contacts</span>
+    </div>
+
+    <div class="friend-item">
+      <div class="friend-status offline-f"></div>
+      ghost_freq
+      <span class="friend-zone">offline</span>
+    </div>
+    <div class="friend-item">
+      <div class="friend-status away"></div>
+      liminal_hrs
+      <span class="friend-zone">idle</span>
+    </div>
+    <div class="friend-item">
+      <div class="friend-status online"></div>
+      pale_julian
+      <span class="friend-zone">Beth</span>
+    </div>
+    <div class="friend-item blaise-contact">
+      <div class="friend-status blaise-dot"></div>
+      BLAISE
+      <span class="friend-zone blaise-zone">entity / offline?</span>
+    </div>
+
+  </aside>
+
+</div>
+
+<!-- SERVER STATUS BAR -->
+<div class="server-bar">
+  <div class="server-item"><div class="dot"></div> World 1 — Online</div>
+  <div class="server-item"><div class="dot"></div> World 2 — Online</div>
+  <div class="server-item"><div class="dot dim"></div> <span class="warn-text">Beth Archive — Restricted</span></div>
+  <div class="server-item"><div class="dot dim"></div> <span class="warn-text">nev_void — Suspended</span></div>
+  <div class="server-item" style="margin-left: auto;">© ORA Interactive 2004 &nbsp;|&nbsp; v2.1.4</div>
+</div>
+
+<script>
+  function dismissGate() {
+    const gate = document.getElementById('suspensionGate');
+    gate.classList.add('gate-hidden');
+    setTimeout(() => gate.style.display = 'none', 600);
+  }
+</script>
+
+</body>
+</html>

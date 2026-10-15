@@ -1,0 +1,294 @@
+/* ─────────────────────────────────────────
+   LOKA — theme-nev.css
+   Nev's character theme.
+   Loaded in nev-home.html instead of
+   theme-default.css.
+
+   Accent: warm ochre-tan — old paper,
+   oxidized brass, dry earth. Dark academia
+   without announcing it.
+───────────────────────────────────────── */
+
+:root {
+  --accent:     #9c8a6e;
+  --accent-dim: rgba(156, 138, 110, 0.15);
+
+  /* Nev-specific additions */
+  --blaise:     #7a6e8c;         /* muted violet — BLAISE entity color */
+  --blaise-dim: rgba(122, 110, 140, 0.12);
+  --nev-paper:  rgba(156, 138, 110, 0.05);
+}
+
+/* ─── SUSPENSION STATE ─── */
+
+/* Gate overlay */
+.suspension-gate {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 16, 16, 0.97);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.6s ease;
+}
+
+.suspension-gate.gate-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gate-inner {
+  text-align: center;
+  max-width: 38ch;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.gate-code {
+  font-size: 0.6rem;
+  letter-spacing: 0.35em;
+  color: var(--warn);
+  text-transform: uppercase;
+}
+
+.gate-msg {
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: var(--fog);
+  line-height: 1.8;
+  font-weight: 300;
+}
+
+.gate-sub {
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  color: var(--ash);
+  text-transform: uppercase;
+  line-height: 1.7;
+}
+
+.gate-dismiss {
+  margin-top: 1rem;
+  background: none;
+  border: none;
+  color: var(--ash);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.2s;
+  padding: 0.5rem 0;
+}
+
+.gate-dismiss:hover { color: var(--accent); }
+
+/* Suspension banner in main */
+.suspension-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  background: var(--warn-dim);
+  border: 1px solid rgba(160, 120, 72, 0.2);
+  border-left: 2px solid var(--warn);
+  padding: 0.85rem 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.suspension-icon {
+  color: var(--warn);
+  font-size: 0.75rem;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.suspension-text {
+  font-size: 0.62rem;
+  letter-spacing: 0.05em;
+  color: var(--smoke);
+  line-height: 1.75;
+}
+
+.suspension-text strong {
+  color: var(--warn);
+  font-weight: 400;
+}
+
+/* Suspended nav avatar */
+.suspended-avatar {
+  border-color: rgba(160, 120, 72, 0.3);
+  color: var(--warn);
+  background: rgba(160, 120, 72, 0.08);
+}
+
+.suspended-tag {
+  font-size: 0.5rem;
+  letter-spacing: 0.12em;
+  color: var(--warn);
+  text-transform: uppercase;
+  margin-left: 0.25rem;
+  opacity: 0.8;
+}
+
+/* Locked sidebar items */
+.sidebar-item.locked {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.lock-label {
+  font-size: 0.5rem;
+  letter-spacing: 0.1em;
+  color: var(--warn);
+  font-style: italic;
+}
+
+/* Character panel additions */
+.char-flag {
+  margin-top: 0.6rem;
+  font-size: 0.52rem;
+  letter-spacing: 0.1em;
+  color: var(--warn);
+  text-transform: uppercase;
+  border-top: 1px solid var(--border);
+  padding-top: 0.5rem;
+}
+
+.nev-avatar {
+  color: var(--warn);
+  border-color: rgba(160, 120, 72, 0.2);
+  font-style: italic;
+}
+
+/* ─── NOTES WIDGET ─── */
+.notes-widget {
+  background: var(--nev-paper);
+  border: 1px solid rgba(156, 138, 110, 0.15);
+  padding: 0.75rem;
+}
+
+.note-count {
+  font-size: 0.5rem;
+  color: var(--ash);
+  letter-spacing: 0.08em;
+  font-style: italic;
+  font-weight: 300;
+  text-transform: none;
+  margin-left: 0.4rem;
+}
+
+.note-entry {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.note-entry:last-of-type { border-bottom: none; }
+
+.note-entry.faded { opacity: 0.5; }
+
+.pinned-note {
+  border-left: 1px solid var(--accent);
+  padding-left: 0.6rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.note-date {
+  font-size: 0.5rem;
+  letter-spacing: 0.12em;
+  color: var(--ash);
+  text-transform: uppercase;
+  margin-bottom: 0.2rem;
+}
+
+.note-text {
+  font-size: 0.6rem;
+  letter-spacing: 0.03em;
+  color: var(--smoke);
+  line-height: 1.65;
+  font-style: italic;
+}
+
+.note-more {
+  font-size: 0.52rem;
+  letter-spacing: 0.1em;
+  color: var(--ash);
+  text-transform: uppercase;
+  margin-top: 0.5rem;
+  padding-top: 0.25rem;
+}
+
+.note-more span {
+  color: var(--accent);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ─── POST OVERRIDES ─── */
+
+/* Posts authored by Nev */
+.post-authored {
+  border-left: 1px solid rgba(156, 138, 110, 0.2);
+  padding-left: 0.75rem;
+}
+
+/* Redacted/flagged posts */
+.post-redacted {
+  border-left-color: var(--warn);
+}
+
+/* ─── INBOX ADDITIONS ─── */
+
+/* BLAISE message */
+.inbox-blaise {
+  background: var(--blaise-dim);
+  border-left: 1px solid rgba(122, 110, 140, 0.3);
+}
+
+.inbox-blaise .inbox-from { color: #a89ec0; }
+.inbox-blaise .inbox-subject { color: var(--mist); }
+.inbox-blaise .inbox-preview { color: #7a6e8c; }
+
+.blaise-tag {
+  font-size: 0.5rem;
+  letter-spacing: 0.1em;
+  color: var(--blaise);
+  background: var(--blaise-dim);
+  border: 1px solid rgba(122, 110, 140, 0.25);
+  padding: 1px 5px;
+  border-radius: 1px;
+  text-transform: uppercase;
+}
+
+/* ─── NOTIFICATION ADDITIONS ─── */
+.warn-notif {
+  color: var(--warn);
+  opacity: 0.9;
+}
+
+.faded-notif {
+  opacity: 0.45;
+  font-style: italic;
+}
+
+/* ─── CONTACT LIST ─── */
+.blaise-contact { opacity: 0.6; }
+.blaise-contact:hover { opacity: 0.8; }
+
+.blaise-dot {
+  background: var(--blaise);
+  opacity: 0.5;
+}
+
+.blaise-zone { color: var(--blaise); }
+
+/* Nev reply count marker */
+.nev-reply-note {
+  color: var(--accent);
+  font-size: 0.52rem;
+  font-style: italic;
+  letter-spacing: 0.04em;
+}
