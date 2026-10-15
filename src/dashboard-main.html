@@ -1,293 +1,533 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<title>LOKA — Player Home</title>
-<script src="./vendor/react.js"></script>
-<script src="./vendor/react-dom.js"></script>
-<script src="./support.js"></script>
-</head>
-<body>
-<x-dc>
-<helmet>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&amp;display=swap" rel="stylesheet">
-<style>
-body{margin:0;background:#121311}
-a{color:#d9e2df;text-decoration:none}a:hover{color:#ffffff}
-a:focus-visible,button:focus-visible{outline:2px solid #8fd8e6;outline-offset:2px}
-button{font-family:inherit}
-</style>
-</helmet>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LOKA — Player Home</title>
+    <!-- Swap themes by changing this one line: theme-softclub.css | theme-xanga.css -->
+    <link rel="stylesheet" href="../styles/theme-softclub.css" />
+  </head>
+  <body class="loka">
+    <div class="page">
+      <!-- TOP BAR -->
+      <header class="topbar">
+        <a href="#" class="brand">
+          <span class="brand-gem" aria-hidden="true"></span>
+          <span class="brand-name"
+            >LOKA <span class="brand-sep">//</span> ONLINE</span
+          >
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="#" class="nav-link is-active" aria-current="page">HOME</a>
+          <a href="#" class="nav-link">CHARACTER</a>
+          <a href="#" class="nav-link">INVENTORY</a>
+          <a href="#" class="nav-link">GUILD</a>
+          <a href="#" class="nav-link">MARKET</a>
+          <a href="#" class="nav-link">MAIL <span class="badge">(3)</span></a>
+        </nav>
+        <div class="topbar-meta">
+          <span class="shard-pill"
+            ><span class="dot" aria-hidden="true"></span>SHARD AOI-3</span
+          >
+          <button
+            type="button"
+            class="account"
+            aria-label="Account menu for Nightjar"
+          >
+            <span class="avatar" aria-hidden="true"></span>Nightjar
+          </button>
+        </div>
+      </header>
 
-<div style="min-height: 100vh; background: {{bg}}; color: #d9dcd6; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; line-height: 1.55">
-<div style="max-width: 1360px; margin: 0 auto; padding: 0 40px 48px; box-sizing: border-box">
-
-<!-- TOP BAR -->
-<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding: 22px 0; border-bottom: 1px solid rgba(214,232,236,0.10)">
-  <a href="#" style="display: flex; align-items: center; gap: 12px; letter-spacing: 0.4em; font-size: 14px; color: #c7ccc6">
-    <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><defs><linearGradient id="gem" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c7b8ff"></stop><stop offset="1" stop-color="#6a4fd0"></stop></linearGradient></defs><rect x="4" y="4" width="14" height="14" rx="3" transform="rotate(45 11 11)" fill="url(#gem)"></rect><rect x="7" y="6" width="5" height="3" rx="1.5" transform="rotate(45 11 11)" fill="#ffffff" opacity="0.55"></rect></svg>
-    <span>LOKA <span style="color: #6f7a74">//</span> ONLINE</span>
-  </a>
-  <nav aria-label="Primary" style="display: flex; flex-wrap: wrap; gap: 4px; font-size: 11px; letter-spacing: 0.2em">
-    <a href="#" aria-current="page" style="padding: 10px 16px; border-radius: 0px; background: linear-gradient(180deg, rgba(255,255,255,0.14), rgba(255,255,255,0.04)); border: 1px solid rgba(214,232,236,0.18); box-shadow: inset 0 1px 0 rgba(255,255,255,0.15); color: #f2f6f4">HOME</a>
-    <a href="#" style="padding: 10px 16px; border-radius: 0px; color: #9aa29c">CHARACTER</a>
-    <a href="#" style="padding: 10px 16px; border-radius: 0px; color: #9aa29c">INVENTORY</a>
-    <a href="#" style="padding: 10px 16px; border-radius: 0px; color: #9aa29c">GUILD</a>
-    <a href="#" style="padding: 10px 16px; border-radius: 0px; color: #9aa29c">MARKET</a>
-    <a href="#" style="padding: 10px 16px; border-radius: 0px; color: #9aa29c">MAIL <span style="color: {{accent}}">(3)</span></a>
-  </nav>
-  <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
-    <div style="display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(214,232,236,0.14); font-size: 11px; letter-spacing: 0.15em; color: #a9b0aa">
-      <span style="width: 7px; height: 7px; border-radius: 50%; background: {{accent}}; box-shadow: 0 0 8px {{accent}}"></span>
-      SHARD AOI-3
-    </div>
-    <button type="button" aria-label="Account menu for Nightjar" style="display: flex; align-items: center; gap: 10px; padding: 4px 14px 4px 4px; min-height: 44px; border-radius: 999px; border: 1px solid rgba(214,232,236,0.14); background: rgba(255,255,255,0.03); color: #d9dcd6; font-size: 12px; cursor: pointer">
-      <span style="width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffffff 0%, #bfe9f1 22%, #6aa7b8 60%, #2b3b40 100%); box-shadow: inset 0 -2px 6px rgba(0,0,0,0.3)"></span>
-      Nightjar
-    </button>
-  </div>
-</header>
-
-<!-- HERO -->
-<section aria-labelledby="hero-title" style="position: relative; margin-top: 32px; border-radius: 2px; overflow: hidden; border: 1px solid rgba(214,232,236,0.12); min-height: 340px; background: radial-gradient(520px 320px at 78% 40%, rgba(143,216,230,0.22), transparent 70%), radial-gradient(380px 260px at 92% 90%, rgba(164,147,232,0.20), transparent 70%), linear-gradient(120deg, #161816 0%, #1b1f1e 55%, #222a2b 100%); display: flex; flex-wrap: wrap; align-items: stretch">
-  <div style="flex: 1 1 520px; padding: 48px; display: flex; flex-direction: column; justify-content: center; gap: 20px; position: relative; z-index: 1">
-    <div style="font-size: 11px; letter-spacing: 0.25em; color: #8b938d">LAST SEEN 14H 22M AGO</div>
-    <h1 id="hero-title" style="margin: 0; font-weight: 300; font-size: 64px; line-height: 1.02; letter-spacing: -0.02em; color: #e3e5df">Welcome back,<br><span style="font-style: italic; color: #93a99e">Nightjar.</span></h1>
-    <p style="margin: 0; max-width: 46ch; color: #a6ada7; font-size: 13px; letter-spacing: 0.04em">The world kept moving. So did you. Your character travelled 4.2 km, gathered, traded and rested while you were away.</p>
-    <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px">
-      <a href="#" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 28px; border-radius: 999px; background: linear-gradient(180deg, #f4fcfe 0%, #d6f1f6 45%, {{accent}} 100%); border: 1px solid rgba(255,255,255,0.6); box-shadow: inset 0 1px 0 #ffffff, 0 8px 24px rgba(143,216,230,0.25); color: #10201f; font-weight: 600; font-size: 12px; letter-spacing: 0.25em">
-        RESUME JOURNEY
-        <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h8M8 3.5L11.5 7 8 10.5"></path></svg>
-      </a>
-      <a href="#" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; border: 1px solid rgba(214,232,236,0.22); color: #c9cfc9; font-size: 12px; letter-spacing: 0.25em">CHANGE CHARACTER</a>
-    </div>
-  </div>
-  <div role="img" aria-label="Key art placeholder" style="flex: 1 1 380px; min-height: 280px; position: relative; display: flex; align-items: flex-end; justify-content: flex-end; padding: 24px">
-    <div aria-hidden="true" style="position: absolute; right: 22%; top: 18%; width: 180px; height: 180px; border-radius: 50%; background: radial-gradient(circle at 32% 28%, rgba(255,255,255,0.9) 0%, rgba(205,240,247,0.55) 18%, rgba(143,216,230,0.25) 45%, rgba(143,216,230,0) 70%); box-shadow: inset 0 0 40px rgba(255,255,255,0.08)"></div>
-    <div aria-hidden="true" style="position: absolute; right: 10%; top: 52%; width: 84px; height: 84px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.8) 0%, rgba(199,184,255,0.45) 25%, rgba(164,147,232,0) 70%)"></div>
-    <div style="position: relative; font-size: 11px; letter-spacing: 0.2em; color: #9aa39d; text-align: right">[ WORLD KEY ART ]<br><span style="color: #c6ccc6">HALCYON REACH · EAST TERRACE</span></div>
-  </div>
-</section>
-
-<!-- BODY -->
-<div style="display: flex; flex-wrap: wrap; gap: 24px; margin-top: 24px; align-items: flex-start">
-
-  <!-- MAIN COLUMN -->
-  <div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: row; gap: 24px">
-
-    <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch; flex-direction: column">
-
-      <!-- CHARACTER -->
-      <section aria-labelledby="char-h" style="flex: 1 1 320px; min-width: 0; padding: 24px; border-radius: 2px; background: linear-gradient(180deg, rgba(222,238,242,0.07), rgba(222,238,242,0.02)); border: 1px solid rgba(214,232,236,0.12); box-shadow: inset 0 1px 0 rgba(255,255,255,0.07); display: flex; flex-direction: column; gap: 20px">
-        <div style="display: flex; justify-content: space-between; font-size: 11px; letter-spacing: 0.22em; color: #8b938d"><h2 id="char-h" style="margin: 0; font-size: 11px; font-weight: 400">CHARACTER</h2><span>01</span></div>
-        <div style="display: flex; gap: 20px; align-items: center">
-          <div role="img" aria-label="Character portrait placeholder" style="flex: 0 0 104px; height: 128px; border-radius: 14px; border: 1px solid rgba(214,232,236,0.16); background: radial-gradient(circle at 50% 38%, rgba(255,255,255,0.75) 0%, rgba(191,233,241,0.45) 18%, rgba(106,167,184,0.25) 48%, rgba(20,24,24,0) 75%), linear-gradient(180deg, #1d2425, #141716); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8px; box-sizing: border-box; font-size: 10px; letter-spacing: 0.15em; color: #8f9893">[RENDER]</div>
-          <div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
-            <div style="font-size: 24px; font-weight: 300; color: #eef0ea">Nightjar</div>
-            <div style="font-size: 11px; letter-spacing: 0.2em; color: #93a99e">LV 42 · TIDECALLER</div>
-            <div style="font-size: 11px; letter-spacing: 0.12em; color: #8b938d">Guild · Quiet Signal</div>
+      <!-- HERO -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="eyebrow">LAST SEEN 14H 22M AGO</div>
+          <h1 id="hero-title" class="hero-title">
+            Welcome back,<br /><span class="hero-name">Nightjar.</span>
+          </h1>
+          <p class="hero-lede">
+            The world kept moving. So did you. Your character travelled 4.2 km,
+            gathered, traded and rested while you were away.
+          </p>
+          <div class="hero-actions">
+            <a href="#" class="btn btn-primary"
+              >RESUME JOURNEY
+              <span class="btn-arrow" aria-hidden="true">→</span></a
+            >
+            <a href="#" class="btn btn-ghost">CHANGE CHARACTER</a>
           </div>
         </div>
-        <div style="display: flex; flex-direction: column; gap: 12px">
-          <div>
-            <div style="display: flex; justify-content: space-between; font-size: 11px; letter-spacing: 0.15em; color: #9aa29c"><span>VITALITY</span><span style="color: #d9dcd6">1,840 / 2,100</span></div>
-            <div style="margin-top: 6px; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.06); overflow: hidden"><div style="width: 88%; height: 100%; border-radius: 999px; background: linear-gradient(180deg, #ffffff 0%, #cfeaf0 40%, #9fc4cc 100%)"></div></div>
+        <div class="hero-art" role="img" aria-label="Key art placeholder">
+          <span class="orb" aria-hidden="true"></span>
+          <span class="orb orb-sm" aria-hidden="true"></span>
+          <div class="hero-art-label">
+            [ WORLD KEY ART ]<br /><span>HALCYON REACH · EAST TERRACE</span>
           </div>
-          <div>
-            <div style="display: flex; justify-content: space-between; font-size: 11px; letter-spacing: 0.15em; color: #9aa29c"><span>AETHER</span><span style="color: #d9dcd6">620 / 900</span></div>
-            <div style="margin-top: 6px; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.06); overflow: hidden"><div style="width: 69%; height: 100%; border-radius: 999px; background: linear-gradient(180deg, #ece6ff 0%, #b9a9f2 45%, #8a74dc 100%)"></div></div>
-          </div>
-          <div>
-            <div style="display: flex; justify-content: space-between; font-size: 11px; letter-spacing: 0.15em; color: #9aa29c"><span>EXPERIENCE</span><span style="color: #d9dcd6">68%</span></div>
-            <div style="margin-top: 6px; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.06); overflow: hidden"><div style="width: 68%; height: 100%; border-radius: 999px; background: linear-gradient(180deg, #f4fcfe 0%, {{accent}} 100%); box-shadow: 0 0 10px {{accent}}"></div></div>
-          </div>
-        </div>
-        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
-          <div style="padding: 10px 0; border-radius: 0px; background: rgba(255,255,255,0.03); text-align: center"><div style="font-size: 10px; letter-spacing: 0.2em; color: #8b938d">STR</div><div style="font-size: 16px; color: #eef0ea">24</div></div>
-          <div style="padding: 10px 0; border-radius: 0px; background: rgba(255,255,255,0.03); text-align: center"><div style="font-size: 10px; letter-spacing: 0.2em; color: #8b938d">AGI</div><div style="font-size: 16px; color: #eef0ea">41</div></div>
-          <div style="padding: 10px 0; border-radius: 0px; background: rgba(255,255,255,0.03); text-align: center"><div style="font-size: 10px; letter-spacing: 0.2em; color: #8b938d">MND</div><div style="font-size: 16px; color: #eef0ea">57</div></div>
-          <div style="padding: 10px 0; border-radius: 0px; background: rgba(255,255,255,0.03); text-align: center"><div style="font-size: 10px; letter-spacing: 0.2em; color: #8b938d">RES</div><div style="font-size: 16px; color: #eef0ea">33</div></div>
         </div>
       </section>
 
-      <!-- WHILE YOU WERE AWAY -->
-      <section aria-labelledby="away-h" style="flex: 1 1 360px; min-width: 0; padding: 24px; border-radius: 2px; background: linear-gradient(180deg, rgba(222,238,242,0.07), rgba(222,238,242,0.02)); border: 1px solid rgba(214,232,236,0.12); box-shadow: inset 0 1px 0 rgba(255,255,255,0.07); display: flex; flex-direction: column; gap: 18px">
-        <div style="display: flex; justify-content: space-between; font-size: 11px; letter-spacing: 0.22em; color: #8b938d"><h2 id="away-h" style="margin: 0; font-size: 11px; font-weight: 400">WHILE YOU WERE AWAY</h2><span>02</span></div>
-        <div style="display: flex; flex-wrap: wrap; gap: 8px">
-          <span style="padding: 6px 12px; border-radius: 0px; background: rgba(143,216,230,0.10); border: 1px solid rgba(143,216,230,0.25); font-size: 11px; letter-spacing: 0.12em; color: #cdeef4">+4,820 XP</span>
-          <span style="padding: 6px 12px; border-radius: 0px; background: rgba(199,184,255,0.10); border: 1px solid rgba(199,184,255,0.25); font-size: 11px; letter-spacing: 0.12em; color: #ddd5ff">+1,260 SHARDS</span>
-          <span style="padding: 6px 12px; border-radius: 0px; background: rgba(255,255,255,0.05); border: 1px solid rgba(214,232,236,0.16); font-size: 11px; letter-spacing: 0.12em; color: #d9dcd6">3 NEW ITEMS</span>
+      <div class="layout">
+        <!-- MAIN COLUMN -->
+        <div class="main">
+          <div class="row">
+            <!-- CHARACTER -->
+            <section class="panel panel-character" aria-labelledby="char-h">
+              <div class="panel-head">
+                <h2 id="char-h" class="panel-title">CHARACTER</h2>
+                <span class="panel-meta">01</span>
+              </div>
+              <div class="char-id">
+                <div
+                  class="portrait"
+                  role="img"
+                  aria-label="Character portrait placeholder"
+                >
+                  [RENDER]
+                </div>
+                <div class="char-text">
+                  <div class="char-name">Nightjar</div>
+                  <div class="char-class">LV 42 · TIDECALLER</div>
+                  <div class="char-guild">Guild · Quiet Signal</div>
+                </div>
+              </div>
+              <div class="meters">
+                <div class="meter meter--vit">
+                  <div class="meter-label">
+                    <span>VITALITY</span
+                    ><span class="meter-value">1,840 / 2,100</span>
+                  </div>
+                  <div class="meter-track">
+                    <div class="meter-fill" style="--v: 88%"></div>
+                  </div>
+                </div>
+                <div class="meter meter--aether">
+                  <div class="meter-label">
+                    <span>AETHER</span
+                    ><span class="meter-value">620 / 900</span>
+                  </div>
+                  <div class="meter-track">
+                    <div class="meter-fill" style="--v: 69%"></div>
+                  </div>
+                </div>
+                <div class="meter meter--xp">
+                  <div class="meter-label">
+                    <span>EXPERIENCE</span><span class="meter-value">68%</span>
+                  </div>
+                  <div class="meter-track">
+                    <div class="meter-fill" style="--v: 68%"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="stats">
+                <div class="stat">
+                  <div class="stat-label">STR</div>
+                  <div class="stat-value">24</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-label">AGI</div>
+                  <div class="stat-value">41</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-label">MND</div>
+                  <div class="stat-value">57</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-label">RES</div>
+                  <div class="stat-value">33</div>
+                </div>
+              </div>
+            </section>
+
+            <!-- WHILE YOU WERE AWAY -->
+            <section class="panel panel-away" aria-labelledby="away-h">
+              <div class="panel-head">
+                <h2 id="away-h" class="panel-title">WHILE YOU WERE AWAY</h2>
+                <span class="panel-meta">02</span>
+              </div>
+              <div class="chips">
+                <span class="chip chip--xp">+4,820 XP</span>
+                <span class="chip chip--shards">+1,260 SHARDS</span>
+                <span class="chip">3 NEW ITEMS</span>
+              </div>
+              <ol class="log">
+                <li class="log-item">
+                  <span class="log-time">02:14</span
+                  ><span
+                    class="log-dot log-dot--common"
+                    aria-hidden="true"
+                  ></span
+                  ><span class="log-text"
+                    >Gathered 38 Moonmoss in the Glass Fens.</span
+                  >
+                </li>
+                <li class="log-item">
+                  <span class="log-time">04:40</span
+                  ><span
+                    class="log-dot log-dot--relic"
+                    aria-hidden="true"
+                  ></span
+                  ><span class="log-text"
+                    >Sold 6 Fen Lanterns at the East Terrace market.</span
+                  >
+                </li>
+                <li class="log-item">
+                  <span class="log-time">07:05</span
+                  ><span class="log-dot log-dot--rest" aria-hidden="true"></span
+                  ><span class="log-text"
+                    >Rested at Halcyon Inn. Aether restored.</span
+                  >
+                </li>
+                <li class="log-item">
+                  <span class="log-time">09:51</span
+                  ><span
+                    class="log-dot log-dot--accent"
+                    aria-hidden="true"
+                  ></span
+                  ><span class="log-text"
+                    >Joined a caravan bound for Low Meridian.</span
+                  >
+                </li>
+                <li class="log-item">
+                  <span class="log-time">13:30</span
+                  ><span
+                    class="log-dot log-dot--relic"
+                    aria-hidden="true"
+                  ></span
+                  ><span class="log-text"
+                    >Quiet Signal completed the weekly bounty.</span
+                  >
+                </li>
+              </ol>
+              <a href="#" class="panel-link">FULL ACTIVITY LOG →</a>
+            </section>
+          </div>
+
+          <div class="row">
+            <!-- INVENTORY -->
+            <section class="panel panel-inventory" aria-labelledby="inv-h">
+              <div class="panel-head">
+                <h2 id="inv-h" class="panel-title">INVENTORY</h2>
+                <span class="panel-meta">42 / 80 WT</span>
+              </div>
+              <div class="inv-grid">
+                <button
+                  type="button"
+                  class="slot slot--common"
+                  aria-label="Moonmoss ×38"
+                >
+                  <span class="slot-icon" aria-hidden="true"></span
+                  ><span class="slot-qty">38</span>
+                </button>
+                <button
+                  type="button"
+                  class="slot slot--rare"
+                  aria-label="Fen Lantern ×2"
+                >
+                  <span class="slot-icon" aria-hidden="true"></span
+                  ><span class="slot-qty">2</span>
+                </button>
+                <button
+                  type="button"
+                  class="slot slot--relic"
+                  aria-label="Tidecaller Focus ×1"
+                >
+                  <span class="slot-icon" aria-hidden="true"></span
+                  ><span class="slot-qty"></span>
+                </button>
+                <button
+                  type="button"
+                  class="slot slot--common"
+                  aria-label="Sea Glass ×14"
+                >
+                  <span class="slot-icon" aria-hidden="true"></span
+                  ><span class="slot-qty">14</span>
+                </button>
+                <button
+                  type="button"
+                  class="slot slot--rare"
+                  aria-label="Aether Draught ×6"
+                >
+                  <span class="slot-icon" aria-hidden="true"></span
+                  ><span class="slot-qty">6</span>
+                </button>
+                <button
+                  type="button"
+                  class="slot slot--common"
+                  aria-label="Driftwood ×21"
+                >
+                  <span class="slot-icon" aria-hidden="true"></span
+                  ><span class="slot-qty">21</span>
+                </button>
+                <button
+                  type="button"
+                  class="slot slot--rare"
+                  aria-label="Pearl Shard ×3"
+                >
+                  <span class="slot-icon" aria-hidden="true"></span
+                  ><span class="slot-qty">3</span>
+                </button>
+                <button
+                  type="button"
+                  class="slot slot--relic"
+                  aria-label="Hollow Bell ×1"
+                >
+                  <span class="slot-icon" aria-hidden="true"></span
+                  ><span class="slot-qty"></span>
+                </button>
+                <button
+                  type="button"
+                  class="slot slot--common"
+                  aria-label="Salt Bread ×9"
+                >
+                  <span class="slot-icon" aria-hidden="true"></span
+                  ><span class="slot-qty">9</span>
+                </button>
+                <button
+                  type="button"
+                  class="slot slot--empty"
+                  aria-label="Empty slot"
+                ></button>
+                <button
+                  type="button"
+                  class="slot slot--empty"
+                  aria-label="Empty slot"
+                ></button>
+                <button
+                  type="button"
+                  class="slot slot--empty"
+                  aria-label="Empty slot"
+                ></button>
+                <button
+                  type="button"
+                  class="slot slot--empty"
+                  aria-label="Empty slot"
+                ></button>
+                <button
+                  type="button"
+                  class="slot slot--empty"
+                  aria-label="Empty slot"
+                ></button>
+                <button
+                  type="button"
+                  class="slot slot--empty"
+                  aria-label="Empty slot"
+                ></button>
+                <button
+                  type="button"
+                  class="slot slot--empty"
+                  aria-label="Empty slot"
+                ></button>
+                <button
+                  type="button"
+                  class="slot slot--empty"
+                  aria-label="Empty slot"
+                ></button>
+                <button
+                  type="button"
+                  class="slot slot--empty"
+                  aria-label="Empty slot"
+                ></button>
+              </div>
+              <div class="legend">
+                <span class="legend-item legend--common">COMMON</span>
+                <span class="legend-item legend--rare">RARE</span>
+                <span class="legend-item legend--relic">RELIC</span>
+                <span class="legend-total">12,480 SHARDS</span>
+              </div>
+            </section>
+
+            <!-- NEWS -->
+            <section class="panel panel-news" aria-labelledby="news-h">
+              <div class="panel-head">
+                <h2 id="news-h" class="panel-title">TRANSMISSIONS</h2>
+                <span class="panel-meta">04</span>
+              </div>
+              <a href="#" class="news-item">
+                <span class="news-tag news-tag--patch">PATCH · OCT 14</span>
+                <span class="news-title">2.1.4 — Tidal Season</span>
+                <span class="news-body"
+                  >New coastline zone, Tidecaller rework, offline routines now
+                  support trading.</span
+                >
+              </a>
+              <a href="#" class="news-item">
+                <span class="news-tag news-tag--event">EVENT · OCT 18</span>
+                <span class="news-title">The Lantern Festival returns</span>
+                <span class="news-body"
+                  >East Terrace lights up for three nights. Limited relic
+                  drops.</span
+                >
+              </a>
+              <a href="#" class="news-item">
+                <span class="news-tag news-tag--notice">NOTICE · WEEKLY</span>
+                <span class="news-title">Maintenance at 03:00</span>
+                <span class="news-body"
+                  >All shards offline for roughly 40 minutes.</span
+                >
+              </a>
+            </section>
+          </div>
         </div>
-        <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
-          <sc-for list="{{log}}" as="e" hint-placeholder-count="5">
-            <li style="display: grid; grid-template-columns: 52px 14px minmax(0, 1fr); gap: 10px; align-items: start; padding: 10px 0; border-top: 1px solid rgba(214,232,236,0.07)">
-              <span style="font-size: 11px; color: #8b938d; letter-spacing: 0.08em">{{e.t}}</span>
-              <span aria-hidden="true" style="margin-top: 6px; width: 7px; height: 7px; border-radius: 50%; background: {{e.dot}}"></span>
-              <span style="color: #cfd3cd">{{e.text}}</span>
-            </li>
-          </sc-for>
-        </ol>
-        <a href="#" style="margin-top: auto; font-size: 11px; letter-spacing: 0.22em; color: #b9c0ba">FULL ACTIVITY LOG →</a>
-      </section>
-    </div>
 
-    <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+        <!-- SIDE COLUMN -->
+        <aside class="side">
+          <!-- WORLD -->
+          <section class="panel panel-world" aria-labelledby="world-h">
+            <div class="panel-head">
+              <h2 id="world-h" class="panel-title">WORLD STATUS</h2>
+              <span class="panel-meta">3,241 ACTIVE</span>
+            </div>
+            <div class="world-tiles">
+              <div class="tile">
+                <div class="tile-label">WORLD TIME</div>
+                <div class="tile-value">19:42</div>
+                <div class="tile-note">dusk</div>
+              </div>
+              <div class="tile">
+                <div class="tile-label">WEATHER</div>
+                <div class="tile-value">Sea fog</div>
+                <div class="tile-note">clearing 22:00</div>
+              </div>
+            </div>
+            <ul class="shards">
+              <li class="shard shard--high">
+                <div class="shard-head">
+                  <span class="shard-name">AOI-3 · YOU</span
+                  ><span class="shard-state">HIGH</span>
+                </div>
+                <div class="shard-track">
+                  <div class="shard-fill" style="--v: 82%"></div>
+                </div>
+              </li>
+              <li class="shard shard--mid">
+                <div class="shard-head">
+                  <span class="shard-name">MERIDIAN-1</span
+                  ><span class="shard-state">MEDIUM</span>
+                </div>
+                <div class="shard-track">
+                  <div class="shard-fill" style="--v: 54%"></div>
+                </div>
+              </li>
+              <li class="shard shard--low">
+                <div class="shard-head">
+                  <span class="shard-name">VESPER-2</span
+                  ><span class="shard-state">LOW</span>
+                </div>
+                <div class="shard-track">
+                  <div class="shard-fill" style="--v: 23%"></div>
+                </div>
+              </li>
+              <li class="shard shard--maint">
+                <div class="shard-head">
+                  <span class="shard-name">OBELISK-4</span
+                  ><span class="shard-state">MAINT.</span>
+                </div>
+                <div class="shard-track">
+                  <div class="shard-fill" style="--v: 0%"></div>
+                </div>
+              </li>
+            </ul>
+            <div class="panel-foot">NEXT MAINTENANCE · 03:00</div>
+          </section>
 
-      <!-- INVENTORY -->
-      <section aria-labelledby="inv-h" style="flex: 1 1 360px; min-width: 0; padding: 24px; border-radius: 2px; background: linear-gradient(180deg, rgba(222,238,242,0.07), rgba(222,238,242,0.02)); border: 1px solid rgba(214,232,236,0.12); box-shadow: inset 0 1px 0 rgba(255,255,255,0.07); display: flex; flex-direction: column; gap: 18px">
-        <div style="display: flex; justify-content: space-between; font-size: 11px; letter-spacing: 0.22em; color: #8b938d"><h2 id="inv-h" style="margin: 0; font-size: 11px; font-weight: 400">INVENTORY</h2><span>42 / 80 WT</span></div>
-        <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px">
-          <sc-for list="{{inv}}" as="it" hint-placeholder-count="18">
-            <button type="button" aria-label="{{it.label}}" style="position: relative; aspect-ratio: 1; min-height: 44px; border-radius: 0px; border: 1px solid {{it.border}}; background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.01)); box-shadow: inset 0 1px 0 rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
-              <sc-if value="{{it.filled}}" hint-placeholder-val="{{true}}">
-                <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2 L24 13 L13 24 L2 13 Z" fill="{{it.color}}" opacity="0.9"></path><path d="M13 2 L24 13 L13 13 Z" fill="#ffffff" opacity="0.35"></path></svg>
-                <span style="position: absolute; right: 5px; bottom: 2px; font-size: 10px; color: #d9dcd6">{{it.qty}}</span>
-              </sc-if>
-            </button>
-          </sc-for>
-        </div>
-        <div style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 11px; letter-spacing: 0.12em; color: #9aa29c">
-          <span style="display: flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 2px; background: #c9d1d3"></span>COMMON</span>
-          <span style="display: flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 2px; background: #8fd8e6"></span>RARE</span>
-          <span style="display: flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 2px; background: #b9a9f2"></span>RELIC</span>
-          <span style="margin-left: auto; color: #d9dcd6">12,480 SHARDS</span>
-        </div>
-      </section>
+          <!-- FRIENDS -->
+          <section class="panel panel-friends" aria-labelledby="fr-h">
+            <div class="panel-head">
+              <h2 id="fr-h" class="panel-title">FRIENDS</h2>
+              <span class="panel-meta">3 / 9 ONLINE</span>
+            </div>
+            <ul class="friends">
+              <li class="friend friend--online">
+                <span
+                  class="friend-avatar"
+                  style="--c: #bfe9f1"
+                  aria-hidden="true"
+                  ><span class="friend-status"></span></span
+                ><span class="friend-text"
+                  ><span class="friend-name">halcyon_kid</span
+                  ><span class="friend-where"
+                    >East Terrace · fishing</span
+                  ></span
+                >
+              </li>
+              <li class="friend friend--online">
+                <span
+                  class="friend-avatar"
+                  style="--c: #d8ceff"
+                  aria-hidden="true"
+                  ><span class="friend-status"></span></span
+                ><span class="friend-text"
+                  ><span class="friend-name">Vesperine</span
+                  ><span class="friend-where"
+                    >Low Meridian · in caravan</span
+                  ></span
+                >
+              </li>
+              <li class="friend friend--online">
+                <span
+                  class="friend-avatar"
+                  style="--c: #cfe3d6"
+                  aria-hidden="true"
+                  ><span class="friend-status"></span></span
+                ><span class="friend-text"
+                  ><span class="friend-name">moth.wav</span
+                  ><span class="friend-where"
+                    >Glass Fens · gathering</span
+                  ></span
+                >
+              </li>
+              <li class="friend friend--away">
+                <span
+                  class="friend-avatar"
+                  style="--c: #e8e0c8"
+                  aria-hidden="true"
+                  ><span class="friend-status"></span></span
+                ><span class="friend-text"
+                  ><span class="friend-name">Oriel</span
+                  ><span class="friend-where">Away · 2h</span></span
+                >
+              </li>
+              <li class="friend friend--offline">
+                <span
+                  class="friend-avatar"
+                  style="--c: #c9d1d3"
+                  aria-hidden="true"
+                  ><span class="friend-status"></span></span
+                ><span class="friend-text"
+                  ><span class="friend-name">saltlight</span
+                  ><span class="friend-where"
+                    >Offline · routine running</span
+                  ></span
+                >
+              </li>
+            </ul>
+          </section>
 
-      <!-- NEWS -->
-      <section aria-labelledby="news-h" style="flex: 1 1 320px; min-width: 0; padding: 24px; border-radius: 2px; background: linear-gradient(180deg, rgba(222,238,242,0.07), rgba(222,238,242,0.02)); border: 1px solid rgba(214,232,236,0.12); box-shadow: inset 0 1px 0 rgba(255,255,255,0.07); display: flex; flex-direction: column; gap: 6px">
-        <div style="display: flex; justify-content: space-between; font-size: 11px; letter-spacing: 0.22em; color: #8b938d; margin-bottom: 8px"><h2 id="news-h" style="margin: 0; font-size: 11px; font-weight: 400">TRANSMISSIONS</h2><span>04</span></div>
-        <sc-for list="{{news}}" as="n" hint-placeholder-count="3">
-          <a href="#" style="display: flex; flex-direction: column; gap: 4px; padding: 14px 0; border-top: 1px solid rgba(214,232,236,0.07)">
-            <span style="font-size: 10px; letter-spacing: 0.22em; color: {{n.tagColor}}">{{n.tag}} · {{n.date}}</span>
-            <span style="font-size: 15px; color: #eef0ea">{{n.title}}</span>
-            <span style="font-size: 12px; color: #9aa29c">{{n.body}}</span>
-          </a>
-        </sc-for>
-      </section>
-    </div>
-  </div>
-
-  <!-- SIDE COLUMN -->
-  <aside style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
-
-    <!-- WORLD -->
-    <section aria-labelledby="world-h" style="padding: 24px; border-radius: 2px; background: linear-gradient(180deg, rgba(222,238,242,0.07), rgba(222,238,242,0.02)); border: 1px solid rgba(214,232,236,0.12); box-shadow: inset 0 1px 0 rgba(255,255,255,0.07); display: flex; flex-direction: column; gap: 18px">
-      <div style="display: flex; justify-content: space-between; font-size: 11px; letter-spacing: 0.22em; color: #8b938d"><h2 id="world-h" style="margin: 0; font-size: 11px; font-weight: 400">WORLD STATUS</h2><span>3,241 ACTIVE</span></div>
-      <div style="display: flex; gap: 12px">
-        <div style="flex: 1; padding: 14px; border-radius: 12px; background: rgba(255,255,255,0.03)"><div style="font-size: 10px; letter-spacing: 0.2em; color: #8b938d">WORLD TIME</div><div style="font-size: 20px; font-weight: 300; color: #eef0ea">19:42</div><div style="font-size: 11px; color: #93a99e; font-style: italic">dusk</div></div>
-        <div style="flex: 1; padding: 14px; border-radius: 12px; background: rgba(255,255,255,0.03)"><div style="font-size: 10px; letter-spacing: 0.2em; color: #8b938d">WEATHER</div><div style="font-size: 20px; font-weight: 300; color: #eef0ea">Sea fog</div><div style="font-size: 11px; color: #93a99e; font-style: italic">clearing 22:00</div></div>
+          <!-- GUILD -->
+          <section class="panel panel-guild" aria-labelledby="gd-h">
+            <div class="panel-head">
+              <h2 id="gd-h" class="panel-title">GUILD</h2>
+              <span class="panel-meta">12 / 48 ONLINE</span>
+            </div>
+            <div class="guild-name">
+              Quiet <span class="guild-accent">Signal</span>
+            </div>
+            <p class="guild-motd">
+              "Lantern Festival prep Friday 21:00 at the East Terrace pier.
+              Bring Moonmoss."
+            </p>
+            <a href="#" class="btn btn-ghost btn-block">OPEN GUILD HALL</a>
+          </section>
+        </aside>
       </div>
-      <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px">
-        <sc-for list="{{shards}}" as="s" hint-placeholder-count="4">
-          <li>
-            <div style="display: flex; justify-content: space-between; font-size: 11px; letter-spacing: 0.15em"><span style="color: #d9dcd6">{{s.name}}</span><span style="color: {{s.stateColor}}">{{s.state}}</span></div>
-            <div style="margin-top: 6px; height: 4px; border-radius: 999px; background: rgba(255,255,255,0.06); overflow: hidden"><div style="{{s.bar}}"></div></div>
-          </li>
-        </sc-for>
-      </ul>
-      <div style="font-size: 11px; letter-spacing: 0.15em; color: #8b938d">NEXT MAINTENANCE · 03:00</div>
-    </section>
 
-    <!-- FRIENDS -->
-    <section aria-labelledby="fr-h" style="padding: 24px; border-radius: 2px; background: linear-gradient(180deg, rgba(222,238,242,0.07), rgba(222,238,242,0.02)); border: 1px solid rgba(214,232,236,0.12); box-shadow: inset 0 1px 0 rgba(255,255,255,0.07); display: flex; flex-direction: column; gap: 12px; padding-top: 2px; padding-right: 2px; padding-bottom: 2px; padding-left: 2px">
-      <div style="display: flex; justify-content: space-between; font-size: 11px; letter-spacing: 0.22em; color: #8b938d"><h2 id="fr-h" style="margin: 0; font-size: 11px; font-weight: 400">FRIENDS</h2><span>3 / 9 ONLINE</span></div>
-      <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
-        <sc-for list="{{friends}}" as="f" hint-placeholder-count="5">
-          <li style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(214,232,236,0.07)">
-            <span style="position: relative; flex: 0 0 32px; height: 32px; border-radius: 50%; background: {{f.orb}}">
-              <span style="position: absolute; right: -1px; bottom: -1px; width: 9px; height: 9px; border-radius: 50%; border: 2px solid #171917; background: {{f.dot}}"></span>
-            </span>
-            <span style="display: flex; flex-direction: column; min-width: 0">
-              <span style="color: #e3e5df">{{f.name}}</span>
-              <span style="font-size: 11px; color: #8b938d; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{f.where}}</span>
-            </span>
-          </li>
-        </sc-for>
-      </ul>
-    </section>
-
-    <!-- GUILD -->
-    <section aria-labelledby="gd-h" style="padding: 24px; border-radius: 2px; background: radial-gradient(260px 160px at 100% 0%, rgba(199,184,255,0.14), transparent 70%), linear-gradient(180deg, rgba(222,238,242,0.07), rgba(222,238,242,0.02)); border: 1px solid rgba(214,232,236,0.12); box-shadow: inset 0 1px 0 rgba(255,255,255,0.07); display: flex; flex-direction: column; gap: 14px; padding-top: 2px; padding-right: 2px; padding-bottom: 2px; padding-left: 2px">
-      <div style="display: flex; justify-content: space-between; font-size: 11px; letter-spacing: 0.22em; color: #8b938d"><h2 id="gd-h" style="margin: 0; font-size: 11px; font-weight: 400">GUILD</h2><span>12 / 48 ONLINE</span></div>
-      <div style="font-size: 22px; font-weight: 300; color: #eef0ea">Quiet <span style="font-style: italic; color: #b9a9f2">Signal</span></div>
-      <p style="margin: 0; padding: 14px; border-radius: 12px; background: rgba(255,255,255,0.03); color: #b9c0ba; font-size: 12px; font-style: italic">"Lantern Festival prep Friday 21:00 at the East Terrace pier. Bring Moonmoss."</p>
-      <a href="#" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 0px; border: 1px solid rgba(214,232,236,0.22); background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.02)); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12); font-size: 11px; letter-spacing: 0.25em; color: #e3e5df">OPEN GUILD HALL</a>
-    </section>
-  </aside>
-</div>
-
-<!-- FOOTER -->
-<footer style="margin-top: 48px; padding-top: 20px; border-top: 1px solid rgba(214,232,236,0.08); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 11px; letter-spacing: 0.18em; color: #7f8781">
-  <span>© ORA INTERACTIVE, 2004</span>
-  <span>SUPPORT@ORA-INTERACTIVE.NET</span>
-  <span>V2.1.4 — BUILD 0841</span>
-</footer>
-
-</div>
-</div>
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#8fd8e6&quot;,&quot;options&quot;:[&quot;#8fd8e6&quot;,&quot;#b9a9f2&quot;,&quot;#a8d5b8&quot;,&quot;#e6c98f&quot;]},&quot;glow&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:0.12,&quot;min&quot;:0,&quot;max&quot;:0.4,&quot;step&quot;:0.02},&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:1680}}">
-class Component extends DCLogic {
-  renderVals() {
-    const accent = this.props.accent ?? '#8fd8e6';
-    const glow = this.props.glow ?? 0.16;
-    const bg = 'repeating-linear-gradient(0deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 3px), '
-      + 'radial-gradient(900px 600px at 88% -10%, rgba(143,216,230,' + glow + '), transparent 65%), '
-      + 'radial-gradient(700px 520px at -8% 55%, rgba(164,147,232,' + (glow * 0.7) + '), transparent 65%), '
-      + '#121311';
-
-    const C = { common: '#c9d1d3', rare: '#8fd8e6', relic: '#b9a9f2' };
-    const filled = [
-      ['Moonmoss', 'common', 38], ['Fen Lantern', 'rare', 2], ['Tidecaller Focus', 'relic', 1],
-      ['Sea Glass', 'common', 14], ['Aether Draught', 'rare', 6], ['Driftwood', 'common', 21],
-      ['Pearl Shard', 'rare', 3], ['Hollow Bell', 'relic', 1], ['Salt Bread', 'common', 9]
-    ];
-    const inv = [];
-    for (let i = 0; i < 18; i++) {
-      const f = filled[i];
-      if (f) inv.push({ filled: true, label: f[0] + ' ×' + f[2], color: C[f[1]], qty: f[2] > 1 ? f[2] : '', border: f[1] === 'common' ? 'rgba(214,232,236,0.14)' : C[f[1]] + '66' });
-      else inv.push({ filled: false, label: 'Empty slot', color: '', qty: '', border: 'rgba(214,232,236,0.07)' });
-    }
-
-    const log = [
-      { t: '02:14', text: 'Gathered 38 Moonmoss in the Glass Fens.', dot: '#c9d1d3' },
-      { t: '04:40', text: 'Sold 6 Fen Lanterns at the East Terrace market.', dot: '#b9a9f2' },
-      { t: '07:05', text: 'Rested at Halcyon Inn. Aether restored.', dot: '#93a99e' },
-      { t: '09:51', text: 'Joined a caravan bound for Low Meridian.', dot: accent },
-      { t: '13:30', text: 'Quiet Signal completed the weekly bounty.', dot: '#b9a9f2' }
-    ];
-
-    const news = [
-      { tag: 'PATCH', date: 'OCT 14', title: '2.1.4 — Tidal Season', body: 'New coastline zone, Tidecaller rework, offline routines now support trading.', tagColor: accent },
-      { tag: 'EVENT', date: 'OCT 18', title: 'The Lantern Festival returns', body: 'East Terrace lights up for three nights. Limited relic drops.', tagColor: '#b9a9f2' },
-      { tag: 'NOTICE', date: 'WEEKLY', title: 'Maintenance at 03:00', body: 'All shards offline for roughly 40 minutes.', tagColor: '#9aa29c' }
-    ];
-
-    const shard = (name, state, pct, color) => ({
-      name, state, stateColor: color,
-      bar: 'width: ' + pct + '%; height: 100%; border-radius: 999px; background: ' + color + ';'
-    });
-    const shards = [
-      shard('AOI-3  ·  YOU', 'HIGH', 82, accent),
-      shard('MERIDIAN-1', 'MEDIUM', 54, '#a8b8b0'),
-      shard('VESPER-2', 'LOW', 23, '#a8b8b0'),
-      shard('OBELISK-4', 'MAINT.', 0, '#b9a9f2')
-    ];
-
-    const orb = (c) => 'radial-gradient(circle at 35% 30%, #ffffff 0%, ' + c + ' 35%, #263033 100%)';
-    const friends = [
-      { name: 'halcyon_kid', where: 'East Terrace · fishing', orb: orb('#bfe9f1'), dot: accent },
-      { name: 'Vesperine', where: 'Low Meridian · in caravan', orb: orb('#d8ceff'), dot: accent },
-      { name: 'moth.wav', where: 'Glass Fens · gathering', orb: orb('#cfe3d6'), dot: accent },
-      { name: 'Oriel', where: 'Away · 2h', orb: orb('#e8e0c8'), dot: '#e6c98f' },
-      { name: 'saltlight', where: 'Offline · routine running', orb: orb('#c9d1d3'), dot: '#5d6560' }
-    ];
-
-    return { accent, bg, inv, log, news, shards, friends };
-  }
-}
-</script>
-</body>
+      <!-- FOOTER -->
+      <footer class="footer">
+        <span>© ORA INTERACTIVE, 2004</span>
+        <span>SUPPORT@ORA-INTERACTIVE.NET</span>
+        <span>V2.1.4 — BUILD 0841</span>
+      </footer>
+    </div>
+  </body>
 </html>
