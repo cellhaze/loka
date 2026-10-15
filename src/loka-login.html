@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LOKA — Sign In</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;1,300&family=Helvetica+Neue:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles/login-base.css" />
+  </head>
+  <body>
+    <div class="bg"></div>
+    <div class="scanlines"></div>
+
+    <div class="layout">
+      <!-- LEFT PANEL -->
+      <div class="left">
+        <div class="wordmark">LOKA <span>// online</span></div>
+
+        <div class="left-body">
+          <div class="title-block">
+            <h1>
+              Enter<br />
+              <em>the world.</em>
+            </h1>
+          </div>
+
+          <div class="tagline">
+            A living, persistent world.<br />
+            Your character continues<br />
+            even when you are gone.<span class="cursor-blink"></span>
+          </div>
+
+          <div class="status-strip">
+            <div class="status-item">
+              <div class="status-dot"></div>
+              Servers online
+            </div>
+            <div class="status-item">
+              <div class="status-dot"></div>
+              3,241 active
+            </div>
+            <div class="status-item">
+              <div class="status-dot offline"></div>
+              Maintenance 03:00
+            </div>
+          </div>
+        </div>
+
+        <div class="left-footer">
+          <span>© ORA Interactive, 2004</span>
+          <span class="version">v2.1.4 — build 0841</span>
+        </div>
+      </div>
+
+      <!-- RIGHT PANEL -->
+      <div class="right">
+        <div class="form-header">
+          <p>Player Access</p>
+          <h2>Sign in to continue</h2>
+        </div>
+
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input
+            type="text"
+            id="username"
+            placeholder="your handle"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="••••••••" />
+        </div>
+
+        <div class="form-meta">
+          <label class="remember">
+            <input type="checkbox" /> Remember me
+          </label>
+          <a href="#">Forgot password?</a>
+        </div>
+
+        <button class="btn-login">Enter World</button>
+
+        <div class="form-footer">
+          <p>No account? <a href="#">Create one.</a></p>
+          <p><a href="#">Guest access</a></p>
+        </div>
+
+        <div class="system-notice">
+          <p>
+            <strong>Notice —</strong> LOKA is operated under license by ORA
+            Interactive.<br />
+            By signing in you agree to the terms of play.<br />
+            Report irregularities to
+            <strong>support@ora-interactive.net</strong>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="coords">
+      37.7749° N / 122.4194° W &nbsp;|&nbsp; SESSION INACTIVE
+    </div>
+  </body>
+</html>
